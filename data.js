@@ -67,7 +67,7 @@ const PORTFOLIO_DATA = {
                 'Payroll website (atau software payroll berbasis web) adalah sistem administrasi penggajian online yang diakses melalui internet untuk mengotomatisasi perhitungan, distribusi, dan pelaporan gaji, tunjangan, serta potongan karyawan. Ini adalah solusi modern untuk mengelola gaji secara cepat, akurat, dan aman tanpa proses manual.',
             techStack: ['Laravel', 'Tailwind CSS', 'MySQL', 'Blade'],
             mockupType: 'browser',
-            thumbnailUrl: './assets/projects/payroll.png', // Contoh: './assets/projects/kasku.png'
+            thumbnailUrl: 'assets/projects/payroll.png', // Contoh: './assets/projects/kasku.png'
             problem:
                 'Perusahaan kecil hingga menengah sering menghadapi tantangan dalam mengelola penggajian karyawan secara manual, yang dapat menyebabkan kesalahan perhitungan, keterlambatan pembayaran, dan kurangnya transparansi bagi karyawan.',
             solution:
