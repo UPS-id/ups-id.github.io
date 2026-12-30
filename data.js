@@ -67,7 +67,7 @@ const PORTFOLIO_DATA = {
                 'Payroll website (atau software payroll berbasis web) adalah sistem administrasi penggajian online yang diakses melalui internet untuk mengotomatisasi perhitungan, distribusi, dan pelaporan gaji, tunjangan, serta potongan karyawan. Ini adalah solusi modern untuk mengelola gaji secara cepat, akurat, dan aman tanpa proses manual.',
             techStack: ['Laravel', 'Tailwind CSS', 'MySQL', 'Blade'],
             mockupType: 'browser',
-            thumbnailUrl: 'assets/projects/payroll.png', // Contoh: './assets/projects/kasku.png'
+            thumbnailUrl: './assets/Projects/payroll.png',
             problem:
                 'Perusahaan kecil hingga menengah sering menghadapi tantangan dalam mengelola penggajian karyawan secara manual, yang dapat menyebabkan kesalahan perhitungan, keterlambatan pembayaran, dan kurangnya transparansi bagi karyawan.',
             solution:
@@ -90,7 +90,7 @@ const PORTFOLIO_DATA = {
                 'Progressive Web App satu file untuk kalkulasi rasio seduh, timer langkah demi langkah, dan logbook resep JSON.',
             techStack: ['HTML5', 'Tailwind CSS', 'Vanilla JS', 'PWA'],
             mockupType: 'browser',
-            thumbnailUrl: 'assets/Projects/openbrew.png',
+            thumbnailUrl: './assets/Projects/openbrew.png',
             problem:
                 'Barista Atau Home Brewer sering kesulitan menyesuaikan rasio kopi-air, waktu seduh, dan catatan resep secara konsisten yang bisa diakses di browser.',
             solution:
@@ -114,7 +114,7 @@ const PORTFOLIO_DATA = {
                 'Aplikasi belanja lintas platform berbasis Flutter dengan katalog produk, keranjang dinamis, dan navigasi responsif.',
             techStack: ['Flutter', 'Dart', 'REST API'],
             mockupType: 'mobile-app',
-            thumbnailUrl: './assets/projects/e-belanja.png',
+            thumbnailUrl: './assets/Projects/e-belanja.png',
             problem:
                 'Dibutuhkan prototipe aplikasi mobile toko online yang ringan, mudah dinavigasi satu tangan, serta siap dihubungkan ke layanan backend API.',
             solution:
@@ -137,7 +137,7 @@ const PORTFOLIO_DATA = {
                 'Portal perpustakaan digital berbasis web untuk mengelola katalog buku, peminjaman, dan pengembalian secara online.',
             techStack: ['Laravel', 'Tailwind CSS', 'MySQL', 'Blade'],
             mockupType: 'browser',
-            thumbnailUrl: './assets/projects/e-library.png',
+            thumbnailUrl: './assets/Projects/e-library.png',
             problem:
                 'Perpustakaan sekolah atau komunitas sering menghadapi tantangan dalam mengelola katalog buku dan proses peminjaman secara manual, yang dapat menyebabkan kesalahan pencatatan dan keterlambatan pengembalian.',
             solution:
@@ -160,7 +160,7 @@ const PORTFOLIO_DATA = {
                 'Portal profil perusahaan berbasis web untuk menampilkan informasi tentang perusahaan, produk, dan layanan yang ditawarkan.',
             techStack: ['HTML5', 'CSS', 'JS'],
             mockupType: 'browser',
-            thumbnailUrl: './assets/projects/companyprofile.png',
+            thumbnailUrl: './assets/Projects/companyprofile.png',
             problem:
                 'Perusahaan kecil hingga menengah sering membutuhkan portal profil online yang sederhana namun profesional untuk menampilkan informasi tentang perusahaan, produk, dan layanan mereka kepada pelanggan potensial.',
             solution:
@@ -183,7 +183,7 @@ const PORTFOLIO_DATA = {
                 'Sistem manajemen jadwal berbasis web untuk membantu mengelola jadwal kegiatan, rapat, dan tugas.',
             techStack: ['HTML5', 'Bootstrap CSS', 'JS'],
             mockupType: 'browser',
-            thumbnailUrl: './assets/projects/schedule.png',
+            thumbnailUrl: './assets/Projects/schedule.png',
             problem:
                 'Organisasi atau individu sering menghadapi tantangan dalam mengelola jadwal kegiatan, rapat, dan tugas secara efisien, yang dapat menyebabkan konflik jadwal dan ketidakefisienan.',
             solution:
@@ -206,7 +206,7 @@ const PORTFOLIO_DATA = {
                 'Antarmuka sistem pengaduan elektronik berbasis web untuk membantu organisasi atau komunitas dalam mengelola laporan kegiatan secara efisien.',
             techStack: ['HTML5', 'Bootstrap CSS', 'JS'],
             mockupType: 'browser',
-            thumbnailUrl: './assets/projects/report.png',
+            thumbnailUrl: './assets/Projects/report.png',
             problem:
                 'Banyak organisasi atau komunitas membutuhkan sistem pengaduan elektronik yang memungkinkan pengguna untuk membuat, mengedit, dan menghapus laporan kegiatan, serta memberikan notifikasi pengingat untuk setiap laporan yang telah dibuat.',
             solution:
@@ -229,7 +229,7 @@ const PORTFOLIO_DATA = {
                 'Antarmuka sistem manajemen restoran berbasis web untuk membantu organisasi atau komunitas dalam mengelola operasional restoran secara efisien.',
             techStack: ['HTML5', 'Bootstrap CSS', 'JS'],
             mockupType: 'browser',
-            thumbnailUrl: './assets/projects/cafe.png',
+            thumbnailUrl: './assets/Projects/cafe.png',
             problem:
                 'Banyak organisasi atau komunitas membutuhkan sistem manajemen restoran yang memungkinkan pengguna untuk membuat, mengedit, dan menghapus data menu, pesanan, dan pelanggan, serta memberikan notifikasi pengingat untuk setiap aktivitas yang telah dibuat.',
             solution:
@@ -252,7 +252,7 @@ const PORTFOLIO_DATA = {
                 'Antarmuka sistem e-commerce berbasis web untuk membantu organisasi atau komunitas dalam mengelola penjualan produk secara efisien.',
             techStack: ['HTML5', 'Tailwind CSS', 'Vite', 'JS'],
             mockupType: 'browser',
-            thumbnailUrl: './assets/projects/idn-cart.png',
+            thumbnailUrl: './assets/Projects/idn-cart.png',
             problem:
                 'Banyak organisasi atau komunitas membutuhkan sistem e-commerce yang memungkinkan pengguna untuk membuat, mengedit, dan menghapus data produk, pesanan, dan pelanggan, serta memberikan notifikasi pengingat untuk setiap aktivitas yang telah dibuat.',
             solution:
@@ -275,7 +275,7 @@ const PORTFOLIO_DATA = {
                 'Aplikasi catatan digital berbasis web untuk membantu pengguna dalam membuat, mengedit, dan menghapus catatan secara efisien.',
             techStack: ['HTML5', 'Tailwind CSS', 'Vite', 'JS', 'Blade', 'Laravel'],
             mockupType: 'browser',
-            thumbnailUrl: './assets/projects/noted.png',
+            thumbnailUrl: './assets/Projects/noted.png',
             problem:
                 'Banyak pengguna membutuhkan aplikasi catatan digital yang memungkinkan mereka untuk membuat, mengedit, dan menghapus catatan secara efisien, berkolaborasi, serta memberikan notifikasi pengingat untuk setiap catatan yang telah dibuat.',
             solution:
@@ -298,7 +298,7 @@ const PORTFOLIO_DATA = {
                 'Aplikasi berita mobile untuk membantu pengguna dalam mengakses dan memantau berita terkini secara efisien.',
             techStack: ['Flutter', 'Dart', 'REST API'],
             mockupType: 'mobile-app',
-            thumbnailUrl: './assets/projects/berita.png',
+            thumbnailUrl: './assets/Projects/berita.png',
             problem:
                 'Banyak pengguna membutuhkan aplikasi berita mobile yang memungkinkan mereka untuk mengakses dan memantau berita terkini secara efisien, dengan fitur pencarian, kategori, dan notifikasi.',
             solution:
@@ -321,7 +321,7 @@ const PORTFOLIO_DATA = {
                 'Aplikasi kehadiran mobile untuk membantu pengguna dalam mengelola dan memantau kehadiran secara efisien.',
             techStack: ['Flutter', 'Dart', 'REST API'],
             mockupType: 'mobile-app',
-            thumbnailUrl: './assets/projects/absen.png',
+            thumbnailUrl: './assets/Projects/absen.png',
             problem:
                 'Banyak organisasi membutuhkan aplikasi kehadiran mobile yang memungkinkan mereka untuk mengelola dan memantau kehadiran secara efisien, dengan fitur pencatatan waktu, lokasi, dan notifikasi.',
             solution:
@@ -344,7 +344,7 @@ const PORTFOLIO_DATA = {
                 'Aplikasi perjalanan mobile untuk membantu pengguna dalam mengelola dan memantau perjalanan secara efisien.',
             techStack: ['Flutter', 'Dart', 'REST API'],
             mockupType: 'mobile-app',
-            thumbnailUrl: './assets/projects/jalandulu.png',
+            thumbnailUrl: './assets/Projects/jalandulu.png',
             problem:
                 'Banyak organisasi maupun individu membutuhkan aplikasi perjalanan mobile yang memungkinkan mereka untuk mengelola dan memantau perjalanan secara efisien, dengan fitur pencatatan waktu dan lokasi.',
             solution:
@@ -367,7 +367,7 @@ const PORTFOLIO_DATA = {
                 'Prototipe sistem pengaman pintu pintar dan murah berbasis ESP32 dengan autentikasi RFID MFRC522, sensor getar/magnetik, servo lock, dan notifikasi Telegram.',
             techStack: ['ESP32', 'C++ / Arduino', 'MFRC522 RFID', 'FreeRTOS'],
             mockupType: 'iot-telemetry',
-            thumbnailUrl: './assets/projects/SIGNAL.png',
+            thumbnailUrl: './assets/Projects/SIGNAL.png',
             problem:
                 'Kunci konvensional tidak memberikan catatan riwayat akses maupun peringatan instan saat terjadi percobaan pembukaan paksa.',
             solution:
@@ -541,7 +541,7 @@ const PORTFOLIO_DATA = {
             impact: 'Peserta',
             photoLabel: 'Sertifikat',
             detailUrl: 'https://www.dicoding.com/certificates/L4PQWQ2L4PO1',
-            photoUrl: './assets/certificates/dicoding-SOLID.png',
+            photoUrl: './assets/Certificates/dicoding-SOLID.png',
         },
         {
             id: 'E9J6SD4',
@@ -554,7 +554,7 @@ const PORTFOLIO_DATA = {
             impact: 'Peserta',
             photoLabel: 'Sertifikat',
             detailUrl: 'https://codepolitan.com/c/E9J6SD4',
-            photoUrl: './assets/certificates/codepolitan-mysql.png',
+            photoUrl: './assets/Certificates/codepolitan-mysql.png',
         },
         {
             id: '6JOH3VS',
@@ -567,7 +567,7 @@ const PORTFOLIO_DATA = {
             impact: 'Peserta',
             photoLabel: 'Sertifikat',
             detailUrl: 'https://codepolitan.com/c/6JOH3VS',
-            photoUrl: './assets/certificates/codepolitan-bootstrap.png',
+            photoUrl: './assets/Certificates/codepolitan-bootstrap.png',
         },
         {
             id: 'EVLIZBI',
@@ -580,7 +580,7 @@ const PORTFOLIO_DATA = {
             impact: 'Peserta',
             photoLabel: 'Sertifikat',
             detailUrl: 'https://codepolitan.com/c/EVLIZBI',
-            photoUrl: './assets/certificates/codepolitan-php.png',
+            photoUrl: './assets/Certificates/codepolitan-php.png',
         },
         {
             id: 'WSIDN-3381141863',
@@ -592,8 +592,8 @@ const PORTFOLIO_DATA = {
             topics: ['Workshop', 'Optical Link Loss', 'dB vs dBm', 'Network Measurement'],
             impact: 'Peserta',
             photoLabel: 'Sertifikat',
-            detailUrl: './assets/certificates/sertifikat-WSIDN-3381141863.pdf',
-            photoUrl: './assets/certificates/idn-opticallinkloss.png',
+            detailUrl: './assets/Certificates/sertifikat-WSIDN-3381141863.pdf',
+            photoUrl: './assets/Certificates/idn-opticallinkloss.png',
         },
         {
             id: 'WSIDN-8074879210',
@@ -605,8 +605,8 @@ const PORTFOLIO_DATA = {
             topics: ['Workshop', 'MikroTik RouterOS', 'Network Configuration',],
             impact: 'Peserta',
             photoLabel: 'Sertifikat',
-            detailUrl: './assets/certificates/sertifikat-WSIDN-8074879210.pdf',
-            photoUrl: './assets/certificates/idn-microtik.png',
+            detailUrl: './assets/Certificates/sertifikat-WSIDN-8074879210.pdf',
+            photoUrl: './assets/Certificates/idn-microtik.png',
         },
         {
             id: 'WSIDN-4349632012',
@@ -618,8 +618,8 @@ const PORTFOLIO_DATA = {
             topics: ['Workshop', 'PNETLab', 'Network Simulation', 'Virtual Lab'],
             impact: 'Peserta',
             photoLabel: 'Sertifikat',
-            detailUrl: './assets/certificates/sertifikat-WSIDN-4349632012.pdf',
-            photoUrl: './assets/certificates/idn-pnetlab.png',
+            detailUrl: './assets/Certificates/sertifikat-WSIDN-4349632012.pdf',
+            photoUrl: './assets/Certificates/idn-pnetlab.png',
         },
         {
             id: 'WSIDN-8868823752',
@@ -631,8 +631,8 @@ const PORTFOLIO_DATA = {
             topics: ['Workshop', 'Golang', 'API Development', 'Web Development'],
             impact: 'Peserta',
             photoLabel: 'Sertifikat',
-            detailUrl: './assets/certificates/sertifikat-WSIDN-8868823752.pdf',
-            photoUrl: './assets/certificates/idn-golang.png',
+            detailUrl: './assets/Certificates/sertifikat-WSIDN-8868823752.pdf',
+            photoUrl: './assets/Certificates/idn-golang.png',
         },
     ],
 };
