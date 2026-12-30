@@ -90,7 +90,7 @@ const PORTFOLIO_DATA = {
                 'Progressive Web App satu file untuk kalkulasi rasio seduh, timer langkah demi langkah, dan logbook resep JSON.',
             techStack: ['HTML5', 'Tailwind CSS', 'Vanilla JS', 'PWA'],
             mockupType: 'browser',
-            thumbnailUrl: './assets/projects/openbrew.png',
+            thumbnailUrl: 'assets/projects/openbrew.png',
             problem:
                 'Barista Atau Home Brewer sering kesulitan menyesuaikan rasio kopi-air, waktu seduh, dan catatan resep secara konsisten yang bisa diakses di browser.',
             solution:
