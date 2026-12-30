@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Portfolio Umar Putra Sudirman — Web & Mobile Developer, UI Designer, and Tech Educator (Pelajar SMK Jurusan Rekayasa Perangkat Lunak)." />
+    <title>Umar Putra Sudirman — Web & Mobile Developer, UI Designer, Tech Educator</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans (utama) & JetBrains Mono (kode/label) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Konfigurasi Tailwind CSS via CDN (Dark Mode berbasis class) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    colors: {
+                        accent: {
+                            DEFAULT: '#10b981',
+                            light: '#34d399',
+                            dark: '#059669',
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Anti-FOUC: terapkan tema tersimpan sebelum halaman di-render (default: dark) -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+
+    <!-- Stylesheet kustom -->
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body
+    class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-900 dark:selection:text-emerald-200 transition-colors duration-300">
+
+    <!-- Skip link untuk aksesibilitas navigasi keyboard -->
+    <a href="#main-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-emerald-600 focus:text-white focus:font-medium">
+        Lewati ke konten utama
+    </a>
+
+    <!-- Background grid subtle agar tampilan Bento terasa tajam & minimalis -->
+    <div aria-hidden="true" class="bg-subtle-grid fixed inset-0 -z-10 pointer-events-none"></div>
+    <div aria-hidden="true"
+        class="fixed top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] -z-10 pointer-events-none bg-emerald-500/10 dark:bg-emerald-500/[0.07] blur-[120px] rounded-full">
+    </div>
+
+    <!-- =================================================================
+         1. NAVBAR (Sticky & Glassmorphism)
+         ================================================================= -->
+    <header
+        class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-950/75 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+            <!-- Logo / Inisial -->
+            <a href="#about"
+                class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+                aria-label="Kembali ke atas - Beranda Umar Putra Sudirman">
+                <span
+                    class="w-9 h-9 rounded-xl bg-slate-900 text-emerald-400 dark:bg-emerald-500/15 dark:text-emerald-400 border border-slate-800 dark:border-emerald-500/30 font-mono text-sm font-semibold flex items-center justify-center group-hover:scale-105 transition-transform">
+                    US
+                </span>
+                <span class="font-bold tracking-tight text-slate-900 dark:text-white">
+                    Umar<span class="text-emerald-600 dark:text-emerald-400">.dev</span>
+                </span>
+            </a>
+
+            <!-- Navigasi Desktop -->
+            <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1">
+                <a href="#about" data-nav-link class="nav-link">About</a>
+                <a href="#skills" data-nav-link class="nav-link">Skills</a>
+                <a href="#projects" data-nav-link class="nav-link">Projects</a>
+                <a href="#labs" data-nav-link class="nav-link">Labs</a>
+                <a href="#teaching" data-nav-link class="nav-link">Teaching</a>
+                <a href="#contact" data-nav-link class="nav-link">Contact</a>
+            </nav>
+
+            <!-- Aksi Kanan: Toggle Tema & Hamburger Mobile -->
+            <div class="flex items-center gap-2">
+                <button id="themeToggle" type="button" aria-label="Ganti tema gelap atau terang" title="Ganti tema"
+                    class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-emerald-500/50 hover:text-emerald-600 dark:hover:text-emerald-400 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                    <!-- Ikon Matahari (tampil di Dark Mode) -->
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path stroke-linecap="round"
+                            d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+                    </svg>
+                    <!-- Ikon Bulan (tampil di Light Mode) -->
+                    <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+                    </svg>
+                </button>
+
+                <button id="mobileMenuToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+                    aria-controls="mobileMenu"
+                    class="md:hidden w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                    <svg id="iconMenuOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                    <svg id="iconMenuClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi Mobile -->
+        <nav id="mobileMenu" aria-label="Navigasi mobile"
+            class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-lg">
+            <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-1">
+                <a href="#about" data-nav-link class="mobile-nav-link">About</a>
+                <a href="#skills" data-nav-link class="mobile-nav-link">Skills</a>
+                <a href="#projects" data-nav-link class="mobile-nav-link">Projects</a>
+                <a href="#labs" data-nav-link class="mobile-nav-link">Labs</a>
+                <a href="#teaching" data-nav-link class="mobile-nav-link">Teaching</a>
+                <a href="#contact" data-nav-link class="mobile-nav-link">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+
+        <!-- =================================================================
+             2. HERO SECTION (Bento Grid Intro)
+             ================================================================= -->
+        <section id="about" aria-labelledby="hero-heading" class="pt-10 sm:pt-14 pb-16 scroll-mt-20">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+
+                <!-- Kartu Utama Intro (8 kolom di desktop) -->
+                <article class="bento-card md:col-span-8 p-6 sm:p-10 flex flex-col justify-between gap-8">
+                    <div>
+                        <p class="font-mono text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 font-medium mb-4">
+                            &gt; Halo, saya Umar Putra Sudirman
+                        </p>
+
+                        <h1 id="hero-heading"
+                            class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] text-slate-900 dark:text-white mb-5">
+                            Web &amp; Mobile Developer, UI Designer, and Tech Educator.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+                            Pelajar SMK jurusan Rekayasa Perangkat Lunak (RPL) di <span
+                                class="text-slate-900 dark:text-slate-200 font-medium">SMK IDN Boarding School</span>.
+                            Saya membangun aplikasi web dan mobile yang fungsional dengan antarmuka bersih, aktif
+                            mengajar literasi digital serta pembuatan web/gim dasar di berbagai sekolah, dan gemar
+                            mengeksplorasi prototipe berbasis AI maupun IoT.
+                        </p>
+                    </div>
+
+                    <!-- Tombol CTA Utama & Sosial Media -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-2">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="#projects"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all shadow-sm hover:shadow-emerald-500/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">
+                                Lihat Proyek
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0-4 4m4-4H3" />
+                                </svg>
+                            </a>
+                            <a href="#contact"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-500/60 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                                Hubungi Saya
+                            </a>
+                        </div>
+
+                        <!-- Ikon Sosial Media -->
+                        <div class="flex items-center gap-2" aria-label="Tautan media sosial">
+                            <a href="https://github.com/UPS-id" target="_blank" rel="noopener noreferrer"
+                                aria-label="GitHub Umar Putra Sudirman" class="social-icon-btn">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+                                </svg>
+                            </a>
+                            <!-- Ganti URL LinkedIn dengan profil aktif kamu -->
+                            <a href="https://www.linkedin.com/in/umar-putra-sudirman" target="_blank"
+                                rel="noopener noreferrer" aria-label="LinkedIn Umar Putra Sudirman"
+                                class="social-icon-btn">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.instagram.com/umangsus_" target="_blank" rel="noopener noreferrer"
+                                aria-label="Instagram @umangsus_" class="social-icon-btn">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                                    <circle cx="12" cy="12" r="4" />
+                                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Kartu Foto Profil (4 kolom di desktop) -->
+                <article class="bento-card md:col-span-4 p-4 flex flex-col justify-between gap-3 overflow-hidden">
+                    <div
+                        class="relative w-full aspect-[4/3] md:aspect-auto md:flex-1 min-h-[220px] rounded-2xl overflow-hidden bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-800 dark:to-slate-900">
+                        <!-- Ganti src dengan foto lokal seperti ./assets/profile.jpg bila tautan Google Photos kedaluwarsa -->
+                        <img id="profileImage" src="assets/PFP.png" alt="Potret Umar Putra Sudirman" loading="eager"
+                            class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" />
+                        <!-- Fallback monogram jika foto gagal dimuat -->
+                        <div id="profileFallback"
+                            class="hidden absolute inset-0 flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white">
+                            <span class="font-mono text-4xl font-bold text-emerald-400 tracking-wider">US</span>
+                            <span class="text-xs text-slate-400 mt-1 font-mono">Umangsus</span>
+                        </div>
+                    </div>
+                    <div
+                        class="px-1 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+                        <span>@umangsus_</span>
+                        <span>Depok &amp; Bogor, ID</span>
+                    </div>
+                </article>
+
+                <!-- Kartu Status Ketersediaan -->
+                <article class="bento-card md:col-span-5 p-6 flex items-start gap-4">
+                    <div class="mt-1 relative flex h-3 w-3 shrink-0" aria-hidden="true">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                    </div>
+                    <div>
+                        <p
+                            class="font-mono text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold mb-1">
+                            Status Saat Ini
+                        </p>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                            Available for Freelance &amp; Collaboration
+                        </h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                            Terbuka untuk proyek web/mobile, kolaborasi UI/UX, peluang PKL/magang, maupun undangan
+                            workshop edukasi teknologi.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Kartu Ringkasan Fokus & Peran -->
+                <article class="bento-card md:col-span-7 p-6 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                    <div class="sm:border-r sm:border-slate-200 dark:sm:border-slate-800 sm:pr-4">
+                        <p class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-1">Pendidikan</p>
+                        <p class="font-bold text-slate-900 dark:text-white">SMK RPL</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">IDN Boarding School</p>
+                    </div>
+                    <div class="sm:border-r sm:border-slate-200 dark:sm:border-slate-800 sm:pr-4">
+                        <p class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-1">Fokus Utama</p>
+                        <p class="font-bold text-slate-900 dark:text-white">Web, Mobile &amp; UI</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Tailwind, Laravel, Flutter</p>
+                    </div>
+                    <div>
+                        <p class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-1">Eksplorasi</p>
+                        <p class="font-bold text-slate-900 dark:text-white">AI &amp; IoT Labs</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">LLM API &amp; ESP32</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. TECH STACK & SKILLS (4 Kartu Rapi)
+             ================================================================= -->
+        <section id="skills" aria-labelledby="skills-heading" class="py-16 scroll-mt-20">
+            <div class="mb-8">
+                <p class="section-eyebrow">01 / Capabilities</p>
+                <h2 id="skills-heading" class="section-title">Tech Stack &amp; Skills</h2>
+                <p class="section-subtitle">
+                    Alat dan teknologi utama yang saya gunakan sehari-hari untuk membangun produk digital dan
+                    menyusun materi edukasi.
+                </p>
+            </div>
+
+            <!-- Di-render secara dinamis oleh app.js dari data.js -->
+            <div id="skillsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+        </section>
+
+        <!-- =================================================================
+             4. FEATURED PROJECTS (Filter Kategori + Modal Studi Kasus)
+             ================================================================= -->
+        <section id="projects" aria-labelledby="projects-heading" class="py-16 scroll-mt-20">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                <div>
+                    <p class="section-eyebrow">02 / Selected Work</p>
+                    <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+                    <p class="section-subtitle">
+                        Kumpulan proyek web, mobile, antarmuka pengguna, dan prototipe pilihan. Klik kartu untuk
+                        membaca studi kasus singkatnya.
+                    </p>
+                </div>
+
+                <!-- Tombol Filter Kategori (di-render oleh app.js) -->
+                <div id="projectFilters" role="group" aria-label="Filter kategori proyek" class="flex flex-wrap gap-2">
+                </div>
+            </div>
+
+            <!-- Grid Kartu Proyek (di-render oleh app.js) -->
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- =================================================================
+             5. LABS & PROTOTYPING (Eksplorasi AI & IoT)
+             ================================================================= -->
+        <section id="labs" aria-labelledby="labs-heading" class="py-16 scroll-mt-20">
+            <div
+                class="rounded-3xl border border-dashed border-slate-300 dark:border-slate-700/80 bg-slate-100/60 dark:bg-slate-900/40 p-6 sm:p-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <div
+                            class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-700 dark:text-indigo-300 font-mono text-[11px] font-semibold uppercase tracking-wider mb-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                            03 / Experimental Lab
+                        </div>
+                        <h2 id="labs-heading" class="section-title">Labs &amp; Prototyping</h2>
+                        <p class="section-subtitle">
+                            Ruang eksperimen terpisah dari proyek utama untuk menguji ide baru seputar integrasi AI
+                            ringan dan perangkat keras berbasis mikrokontroler.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Lab (di-render oleh app.js) -->
+                <div id="labsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. TEACHING & COMMUNITY EXPERIENCE
+             ================================================================= -->
+        <section id="teaching" aria-labelledby="teaching-heading" class="py-16 scroll-mt-20">
+            <div class="mb-8">
+                <p class="section-eyebrow">04 / Knowledge Sharing</p>
+                <h2 id="teaching-heading" class="section-title">Teaching &amp; Community Experience</h2>
+                <p class="section-subtitle">
+                    Pengalaman mengajar pembuatan situs web, desain digital, dan gim sederhana kepada siswa di
+                    beberapa sekolah dan komunitas belajar.
+                </p>
+            </div>
+
+            <!-- Timeline / Kartu Dokumentasi Mengajar (di-render oleh app.js) -->
+            <div id="teachingTimeline" class="space-y-5"></div>
+        </section>
+
+        <!-- =================================================================
+             7. CERTIFICATES
+             ================================================================= -->
+        <section id="certificates" aria-labelledby="certificates-heading" class="py-16 scroll-mt-20">
+            <div class="mb-8">
+                <p class="section-eyebrow">05 / Certification</p>
+                <h2 id="certificates-heading" class="section-title">Certificates</h2>
+                <p class="section-subtitle">
+                    Beberapa sertifikat yang saya peroleh dari kursus daring, pelatihan, dan kompetisi terkait.
+                </p>
+            </div>
+
+            <!-- Timeline / Kartu Dokumentasi Mengajar (di-render oleh app.js) -->
+            <div id="certificatesTimeline" class="space-y-5"></div>
+        </section>
+
+        <!-- =================================================================
+             7. CONTACT SECTION
+             ================================================================= -->
+        <section id="contact" aria-labelledby="contact-heading" class="pt-16 scroll-mt-20">
+            <div class="bento-card p-8 sm:p-12 text-center relative overflow-hidden">
+                <div aria-hidden="true"
+                    class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[500px] h-[220px] bg-emerald-500/15 blur-[90px] rounded-full pointer-events-none">
+                </div>
+
+                <p class="section-eyebrow justify-center">06 / Let's Connect</p>
+                <h2 id="contact-heading"
+                    class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-2xl mx-auto mb-4">
+                    Punya ide proyek, kebutuhan UI, atau undangan kolaborasi mengajar?
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto mb-8 leading-relaxed">
+                    Jangan ragu untuk menghubungi saya. Salin alamat email di bawah untuk diskusi cepat, atau sapa
+                    melalui tautan media sosial.
+                </p>
+
+                <!-- Tombol Copy Email Instan -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+                    <button id="copyEmailBtn" type="button" data-email="umarputrasudirman564@gmail.com"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all shadow-sm hover:shadow-emerald-500/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" />
+                            <path stroke-linecap="round" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
+                        <span class="font-mono text-xs sm:text-sm">umarputrasudirman564@gmail.com</span>
+                    </button>
+
+                    <a href="mailto:umarputrasudirman564@gmail.com"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-500/60 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-colors">
+                        Kirim Email
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Tautan Sosial & Kontak Cepat -->
+                <div
+                    class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    <a href="https://github.com/UPS-id" target="_blank" rel="noopener noreferrer"
+                        class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">GitHub</a>
+                    <a href="https://www.linkedin.com/in/umar-putra-sudirman" target="_blank" rel="noopener noreferrer"
+                        class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">LinkedIn</a>
+                    <a href="https://www.instagram.com/umangsus_" target="_blank" rel="noopener noreferrer"
+                        class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Instagram</a>
+                    <a href="https://wa.me/6281779930987" target="_blank" rel="noopener noreferrer"
+                        class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">WhatsApp</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Minimalis -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8">
+        <div
+            class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p>&copy; <span id="currentYear">2026</span> Umar Putra Sudirman. Dibuat dengan HTML5, Tailwind CSS &amp;
+                Vanilla JS.</p>
+            <a href="#about"
+                class="font-mono text-xs hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                ↑ Kembali ke atas
+            </a>
+        </div>
+    </footer>
+
+    <!-- =================================================================
+         MODAL STUDI KASUS (Proyek & Eksperimen Lab)
+         ================================================================= -->
+    <div id="caseStudyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+        <!-- Backdrop -->
+        <div id="modalBackdrop" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+
+        <!-- Panel Dialog -->
+        <div
+            class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl">
+            <div
+                class="sticky top-0 z-10 flex items-start justify-between gap-4 px-6 py-5 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md">
+                <div>
+                    <div id="modalBadge" class="mb-2"></div>
+                    <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white"></h3>
+                </div>
+                <button id="modalCloseBtn" type="button" aria-label="Tutup detail studi kasus"
+                    class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-500 flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="modalBody" class="p-6 space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         TOAST NOTIFICATION (Salin Email)
+         ================================================================= -->
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div
+            class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-sm font-medium shadow-xl border border-slate-700 dark:border-emerald-500">
+            <svg class="w-4 h-4 text-emerald-400 dark:text-white shrink-0" fill="none" stroke="currentColor"
+                stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="toastMessage">Email berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- Script data lalu logika aplikasi (urutan penting agar tanpa module CORS) -->
+    <script src="./data.js" defer></script>
+    <script src="./app.js" defer></script>
+</body>
+
+</html>
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umar Putra Sudirman | Portfolio</title>
+
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            green: '#10b981',
+                            blue: '#0066FF',
+                            dark: '#0f172a',
+                            card: '#1e293b',
+                            purple: '#A855F7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+
+    <style>
+        :root {
+            --primary-green: #10b981;
+            --primary-blue: #0066FF;
+            --primary-purple: '#A855F7';
+            --dark-bg: #050505;
+            --card-bg: rgba(30, 41, 59, 0.7);
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #10b981, #0066FF);
+            border-radius: 4px;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 25% 25%, transparent 2%, #10b98103 2%, #10b98103 3%, transparent 3%),
+                radial-gradient(circle at 75% 75%, transparent 2%, #0066ff03 2%, #0066ff03 3%, transparent 3%);
+            background-size: 80px 80px;
+            z-index: -2;
+            opacity: 0.5;
+        }
+
+        .gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 100%);
+            z-index: -1;
+        }
+
+        .loader-simple {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loader-simple.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(16, 185, 129, 0.3);
+            border-top: 4px solid var(--primary-green);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            font-family: 'Orbitron', monospace;
+            color: var(--primary-green);
+            letter-spacing: 2px;
+            animation: pulseText 1.5s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulseText {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .glitch-text {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch-text::before {
+            animation: glitch-1 0.5s infinite;
+            color: var(--primary-blue);
+            z-index: -1;
+            text-shadow: -2px 0 #0066FF;
+        }
+
+        .glitch-text::after {
+            animation: glitch-2 0.5s infinite;
+            color: var(--primary-green);
+            z-index: -1;
+            text-shadow: 2px 0 #10b981;
+        }
+
+        @keyframes glitch-1 {
+
+            0%,
+            100% {
+                clip-path: inset(0 0 0 0);
+                transform: translate(0);
+            }
+
+            20% {
+                clip-path: inset(33% 0 33% 0);
+                transform: translate(-2px);
+            }
+
+            40% {
+                clip-path: inset(66% 0 0 0);
+                transform: translate(2px);
+            }
+
+            60% {
+                clip-path: inset(0 0 66% 0);
+                transform: translate(1px);
+            }
+
+            80% {
+                clip-path: inset(25% 0 50% 0);
+                transform: translate(-1px);
+            }
+        }
+
+        @keyframes glitch-2 {
+
+            0%,
+            100% {
+                clip-path: inset(0 0 0 0);
+                transform: translate(0);
+            }
+
+            20% {
+                clip-path: inset(50% 0 25% 0);
+                transform: translate(2px);
+            }
+
+            40% {
+                clip-path: inset(0 0 75% 0);
+                transform: translate(-2px);
+            }
+
+            60% {
+                clip-path: inset(75% 0 0 0);
+                transform: translate(-1px);
+            }
+
+            80% {
+                clip-path: inset(40% 0 40% 0);
+                transform: translate(1px);
+            }
+        }
+
+        .eco-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .eco-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-green);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);
+        }
+
+        .about-split-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 1rem;
+        }
+
+        .about-image {
+            position: relative;
+            flex: 1;
+            max-width: 500px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+            border: 2px solid var(--primary-green);
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border: 2px dashed var(--primary-blue);
+            border-radius: 30px;
+            z-index: -1;
+            animation: rotateBorder 10s linear infinite;
+        }
+
+        @keyframes rotateBorder {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .about-text {
+            flex: 1;
+            padding-left: 3rem;
+        }
+
+        @media (max-width: 900px) {
+            .about-split-wrapper {
+                flex-direction: column;
+                padding: 2rem 1rem;
+                text-align: center;
+            }
+
+            .about-text {
+                padding-left: 0;
+                margin-top: 2rem;
+            }
+
+            .about-image {
+                width: 100%;
+            }
+
+            .about-image::after {
+                display: none;
+            }
+        }
+
+        .swiper-gallery {
+            padding: 0 20px;
+        }
+
+        .gallery-slide {
+            padding: 10px;
+            background: transparent;
+        }
+
+        .gallery-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            aspect-ratio: 16/9;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-card:hover {
+            border-color: var(--primary-green);
+            transform: scale(1.03);
+        }
+
+        .gallery-card img,
+        .gallery-card .doc-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .doc-preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #1e293b;
+        }
+
+        .gallery-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+            transition: background 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .gallery-nav-btn:hover {
+            background: var(--primary-green);
+        }
+
+        .gallery-prev {
+            left: 10px;
+        }
+
+        .gallery-next {
+            right: 10px;
+        }
+
+        .skill-hex {
+            width: 140px;
+            height: 140px;
+            position: relative;
+            margin: 15px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .skill-hex:hover {
+            transform: scale(1.1);
+        }
+
+        .skill-hex-inner {
+            width: 100%;
+            height: 100%;
+            background: var(--card-bg);
+            border: 2px solid var(--primary-green);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+        }
+
+        .skill-hex:hover .skill-hex-inner {
+            background: rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+            border-color: var(--primary-blue);
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary-green), var(--primary-blue));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--dark-bg);
+            border: 3px solid var(--primary-green);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid var(--card-bg);
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent var(--card-bg);
+        }
+
+        .right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid var(--card-bg);
+            border-width: 10px 10px 10px 0;
+            border-color: transparent var(--card-bg) transparent transparent;
+        }
+
+        .right::after {
+            left: -8px;
+        }
+
+        @media (max-width: 767px) {
+            .timeline-container::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item::before {
+                left: 60px;
+                border: medium solid var(--card-bg);
+                border-width: 10px 0 10px 10px;
+                border-color: transparent transparent transparent var(--card-bg);
+            }
+
+            .left::after,
+            .right::after {
+                left: 23px;
+            }
+
+            .right {
+                left: 0%;
+            }
+        }
+
+        .floating-particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--primary-green);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-green);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-scrolled {
+            background: rgba(5, 5, 5, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .skill-hex {
+                width: 110px;
+                height: 110px;
+            }
+
+            .glitch-text {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="preload">
+
+
+    <div class="loader-simple" id="loader">
+        <div class="spinner"></div>
+        <p class="loader-text">UMAR PUTRA SUDIRMAN</p>
+    </div>
+
+
+    <div class="grid-bg"></div>
+    <div class="gradient-overlay"></div>
+    <div id="particles"></div>
+
+
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-transparent">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+
+
+                <a href="#home" class="flex items-center space-x-2 group">
+                    <span class="text-2xl font-bold font-orbitron tracking-tighter">
+                        <span class="text-cyber-green">UMAR</span><span class="text-white">.DEV</span>
+                    </span>
+                </a>
+
+
+
+                <div class="hidden md:flex space-x-8 font-rajdhani text-lg font-medium">
+                    <a href="#home" class="nav-link text-gray-300 hover:text-white">Home</a>
+                    <a href="#about" class="nav-link text-gray-300 hover:text-white">About</a>
+                    <a href="#skills" class="nav-link text-gray-300 hover:text-white">Skills</a>
+                    <a href="#gallery" class="nav-link text-gray-300 hover:text-white">Gallery</a>
+                    <a href="#projects" class="nav-link text-gray-300 hover:text-white">Projects</a>
+                    <a href="#contact" class="nav-link text-gray-300 hover:text-white">Contact</a>
+                </div>
+
+
+                <button id="mobileMenuBtn" class="md:hidden text-cyber-green text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+
+            <div id="mobileMenu"
+                class="mobile-menu fixed top-0 left-0 w-full h-full bg-black md:hidden mt-16 z-50 hidden border-t border-cyber-green">
+                <div class="flex flex-col p-6 space-y-4 text-center font-orbitron">
+                    <a href="#home" class="block text-gray-300 hover:text-cyber-green py-2 text-xl">Home</a>
+                    <a href="#about" class="block text-gray-300 hover:text-cyber-green py-2 text-xl">About</a>
+                    <a href="#skills" class="block text-gray-300 hover:text-cyber-green py-2 text-xl">Skills</a>
+                    <a href="#gallery" class="block text-gray-300 hover:text-cyber-green py-2 text-xl">Gallery</a>
+                    <a href="#projects" class="block text-gray-300 hover:text-cyber-green py-2 text-xl">Projects</a>
+                    <a href="#contact" class="block text-gray-300 hover:text-cyber-green py-2 text-xl">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <section id="home" class="min-h-screen flex items-center justify-center relative pt-20">
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div class="text-rotator mb-6 relative h-32 md:h-40">
+
+
+                <div class="text-set active absolute w-full transition-opacity duration-500">
+                    <h1 class="glitch-text text-4xl md:text-6xl lg:text-7xl mb-2" data-text="HELLO, I'M UMAR">HELLO, I'M
+                        UMAR</h1>
+                </div>
+
+
+                <div class="text-set absolute w-full opacity-0 transition-opacity duration-500">
+                    <h1 class="glitch-text text-4xl md:text-6xl lg:text-7xl mb-2" data-text="SOFTWARE ENGINEERING">
+                        SOFTWARE ENGINEERING</h1>
+                </div>
+
+
+                <div class="text-set absolute w-full opacity-0 transition-opacity duration-500">
+                    <h1 class="glitch-text text-4xl md:text-6xl lg:text-7xl mb-2" data-text="INNOVATION & CODE">
+                        INNOVATION & CODE</h1>
+                </div>
+            </div>
+
+            <p class="text-xl md:text-2xl text-gray-400 mb-10 max-w-2xl mx-auto font-poppins font-light"
+                data-aos="fade-up" data-aos-delay="200">
+                Student at <span class="text-cyber-green font-bold">IDN Boarding School</span>. I have a passion for
+                designing, programming, and creating sustainable web solutions.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="400">
+                <a href="#gallery"
+                    class="px-8 py-4 rounded-full border-2 border-cyber-purple text-cyber-purple font-semibold hover:bg-cyber-purple hover:text-black transition-all duration-300 font-orbitron">
+                    <i class="fas fa-images mr-2"></i> View Gallery
+                </a>
+                <a href="#projects"
+                    class="px-8 py-4 rounded-full border-2 border-cyber-green text-cyber-green font-semibold hover:bg-cyber-green hover:text-black transition-all duration-300 font-orbitron">
+                    <i class="fas fa-rocket mr-2"></i> View Projects
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="about" class="py-24 relative overflow-hidden bg-gradient-to-b from-transparent to-black/80">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-down">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 font-orbitron">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-green to-cyber-blue">
+                        Who Am I?
+                    </span>
+                </h2>
+                <div class="w-24 h-1 bg-cyber-blue mx-auto rounded-full"></div>
+            </div>
+
+
+
+            <div class="about-split-wrapper">
+
+                <div class="about-image" data-aos="fade-right">
+
+                    <img src="https://lh3.googleusercontent.com/pw/AP1GczPlWoAVXXmCEr1qx7XF6F32Bp15pGhs2lya613ziiUaSBuGb-MCliTunJ8CTy_hBSseRPghqABakDElSU_fLKlPkyUO6i2QZqRpmtEUjnS4p8xQ9gOGwJRsO6xyDmtDvKWb0CCeLuTog73b79TTHdBT=w1231-h928-s-no-gm?authuser=0"
+                        alt="Umar Putra Sudirman Profile">
+                </div>
+
+
+                <div class="about-text" data-aos="fade-left">
+                    <h3 class="text-4xl font-bold mb-4 font-orbitron text-white">Hi, I'm <span
+                            class="text-cyber-green">Umar Putra Sudirman</span></h3>
+                    <p class="text-xl text-cyber-blue font-semibold mb-6 font-poppins">Software Engineering Student &
+                        Developer</p>
+
+                    <p class="text-gray-300 mb-6 leading-relaxed font-rajdhani text-lg">
+                        I am a passionate tech enthusiast currently studying at <span
+                            class="text-cyber-green font-bold">IDN Boarding School Pamijahan Bogor</span>. My journey in
+                        technology began with curiosity and has evolved into a dedicated pursuit of knowledge in
+                        Software Engineering.
+                    </p>
+                    <p class="text-gray-300 mb-8 leading-relaxed font-rajdhani text-lg">
+                        Beyond writing code, I believe in the power of sharing knowledge. Whether it's helping a junior
+                        debug a tricky Python script or designing a clean UI for a project, I find joy in collaborative
+                        growth. My goal is to merge creativity with logic to build digital products that matter.
+                    </p>
+
+
+                    <div class="flex flex-col gap-4 mb-8">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 bg-cyber-green/20 rounded-full flex items-center justify-center border border-cyber-green">
+                                <i class="fas fa-graduation-cap text-cyber-green"></i>
+                            </div>
+                            <span class="text-gray-300 font-poppins">Software Engineering @ IDN Boarding School (2023 -
+                                Present)</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 bg-cyber-purple/20 rounded-full flex items-center justify-center border border-cyber-purple">
+                                <i class="fas fa-chalkboard-teacher text-cyber-purple"></i>
+                            </div>
+                            <span class="text-gray-300 font-poppins">Mentoring & Teaching Experience (2024 -
+                                Present)</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact"
+                            class="flex-1 px-6 py-3 bg-cyber-green text-black font-bold rounded-lg hover:scale-105 transition-transform text-center font-orbitron">
+                            Contact Me
+                        </a>
+                        <a href="#"
+                            class="flex-1 px-6 py-3 border border-cyber-blue text-cyber-blue font-bold rounded-lg hover:bg-cyber-blue hover:text-black transition-colors text-center font-orbitron">
+                            Download CV
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="services" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 font-orbitron text-white">My Services</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto font-poppins">
+                    What I can do for you to bring your ideas to life.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="eco-card p-8 rounded-2xl text-center group hover:border-cyber-green transition-colors"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div
+                        class="w-20 h-20 bg-cyber-green bg-opacity-10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-cyber-green/20 transition-all">
+                        <i class="fas fa-code text-4xl text-cyber-green"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 font-rajdhani text-white">Web Development</h3>
+                    <p class="text-gray-400">
+                        Building responsive and high-performance websites using HTML, CSS, JavaScript, and Tailwind.
+                    </p>
+                </div>
+                <div class="eco-card p-8 rounded-2xl text-center group hover:border-cyber-purple transition-colors"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <div
+                        class="w-20 h-20 bg-cyber-purple bg-opacity-10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-cyber-purple/20 transition-all">
+                        <i class="fas fa-pencil-ruler text-4xl text-cyber-purple"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 font-rajdhani text-white">UI/UX Design</h3>
+                    <p class="text-gray-400">
+                        Creating intuitive and visually appealing interfaces using Figma and Canva design tools.
+                    </p>
+                </div>
+                <div class="eco-card p-8 rounded-2xl text-center group hover:border-cyber-blue transition-colors"
+                    data-aos="fade-up" data-aos-delay="300">
+                    <div
+                        class="w-20 h-20 bg-cyber-blue bg-opacity-10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-cyber-blue/20 transition-all">
+                        <i class="fas fa-mobile-alt text-4xl text-cyber-blue"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 font-rajdhani text-white">Mobile App</h3>
+                    <p class="text-gray-400">
+                        Developing cross-platform mobile applications using Flutter for iOS and Android.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="skills" class="py-20 bg-gradient-to-b from-black/50 to-transparent">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 font-orbitron text-white">My Arsenal</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto font-rajdhani">
+                    Mastery of cutting-edge technologies for modern web and mobile development.
+                </p>
+            </div>
+            <div class="flex flex-wrap justify-center" id="skillsGrid"></div>
+        </div>
+    </section>
+
+
+    <section id="gallery" class="py-20 bg-gradient-to-b from-transparent to-black/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" dhata-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 font-orbitron">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-green to-cyber-purple">
+                        Gallery & Documentation
+                    </span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto font-rajdhani">
+                    A glimpse into my life as a developer and my key certifications.
+                </p>
+            </div>
+
+
+            <div class="mb-16 relative" data-aos="fade-up">
+                <h3
+                    class="text-2xl font-bold mb-8 font-orbitron text-cyber-blue text-center border-b border-gray-700 pb-4 inline-block mx-4">
+                    <i class="fas fa-file-alt mr-2"></i> Documentation & Certificates
+                </h3>
+                <div class="swiper docsSwiper">
+                    <div class="swiper-wrapper">
+
+                        <div class="swiper-slide">
+                            <div class="gallery-card">
+                                <div class="doc-preview bg-cyber-card border border-gray-600">
+                                    <i class="fas fa-certificate text-5xl text-cyber-green"></i>
+                                </div>
+                                <div class="p-4 absolute bottom-0 w-full bg-gradient-to-t from-black/90 to-transparent">
+                                    <h4 class="font-bold text-white font-orbitron">Software Engineering Certificate</h4>
+                                    <p class="text-sm text-gray-400">IDN Boarding School</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="gallery-card">
+                                <div class="doc-preview bg-cyber-card border border-gray-600">
+                                    <i class="fas fa-code text-5xl text-cyber-blue"></i>
+                                </div>
+                                <div class="p-4 absolute bottom-0 w-full bg-gradient-to-t from-black/90 to-transparent">
+                                    <h4 class="font-bold text-white font-orbitron">Project Report</h4>
+                                    <p class="text-sm text-gray-400">Full Stack Documentation</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="gallery-card">
+                                <div class="doc-preview bg-cyber-card border border-gray-600">
+                                    <i class="fas fa-award text-5xl text-cyber-purple"></i>
+                                </div>
+                                <div class="p-4 absolute bottom-0 w-full bg-gradient-to-t from-black/90 to-transparent">
+                                    <h4 class="font-bold text-white font-orbitron">Competition Award</h4>
+                                    <p class="text-sm text-gray-400">Finalist 2025</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="gallery-card">
+                                <div class="doc-preview bg-cyber-card border border-gray-600">
+                                    <i class="fas fa-graduation-cap text-5xl text-white"></i>
+                                </div>
+                                <div class="p-4 absolute bottom-0 w-full bg-gradient-to-t from-black/90 to-transparent">
+                                    <h4 class="font-bold text-white font-orbitron">Curriculum Vitae</h4>
+                                    <p class="text-sm text-gray-400">Official Resume</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-prev gallery-nav-btn"><i class="fas fa-chevron-left"></i></div>
+                    <div class="gallery-next gallery-nav-btn"><i class="fas fa-chevron-right"></i></div>
+                </div>
+            </div>
+
+
+            <div class="relative" data-aos="fade-up">
+                <h3
+                    class="text-2xl font-bold mb-8 font-orbitron text-cyber-green text-center border-b border-gray-700 pb-4 inline-block mx-4">
+                    <i class="fas fa-camera mr-2"></i> Moment in Time
+                </h3>
+                <div class="swiper photoSwiper">
+                    <div class="swiper-wrapper">
+
+                        <div class="swiper-slide">
+                            <div class="gallery-card">
+                                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Coding Session">
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="gallery-card">
+                                <img src="https://images.unsplash.com/photo-1544531586-bce2369eb596?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Class Discussion">
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="gallery-card">
+                                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd41f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Hackathon Team">
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="gallery-card">
+                                <img src="https://images.unsplash.com/photo-1517048676730-df042f4af26c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Design Workspace">
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="gallery-card">
+                                <img src="https://images.unsplash.com/photo-1516321497487-e288e19152cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Presentation">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-prev gallery-nav-btn"><i class="fas fa-chevron-left"></i></div>
+                    <div class="gallery-next gallery-nav-btn"><i class="fas fa-chevron-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="achievements" class="py-20 bg-gradient-to-b from-black/50 to-transparent">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 font-orbitron text-white">Achievements & Competitions
+                </h2>
+                <div class="w-24 h-1 bg-cyber-purple mx-auto rounded-full"></div>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto font-rajdhani mt-4">
+                    Highlighting my journey in competitions and mentoring from 2023 to 2025.
+                </p>
+            </div>
+
+            <div class="timeline-container">
+
+                <div class="timeline-item left" data-aos="fade-right">
+                    <div class="eco-card p-6 rounded-xl relative z-10 border-cyber-purple/30">
+                        <span
+                            class="text-xs font-bold bg-cyber-purple/20 text-cyber-purple px-2 py-1 rounded mb-2 inline-block">2025</span>
+                        <h3 class="text-xl font-bold font-orbitron text-white">Competition Finalist</h3>
+                        <p class="text-gray-400 text-sm font-poppins">
+                            Participated in national-level software engineering competition, demonstrating strong
+                            problem-solving skills under pressure.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="timeline-item right" data-aos="fade-left">
+                    <div class="eco-card p-6 rounded-xl relative z-10 border-cyber-green/30">
+                        <span
+                            class="text-xs font-bold bg-cyber-green/20 text-cyber-green px-2 py-1 rounded mb-2 inline-block">2024</span>
+                        <h3 class="text-xl font-bold font-orbitron text-white">Teaching Experience</h3>
+                        <p class="text-gray-400 text-sm font-poppins">
+                            Acted as a mentor/teaching assistant for junior students, sharing knowledge on Web
+                            Development and Python basics.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="timeline-item left" data-aos="fade-right">
+                    <div class="eco-card p-6 rounded-xl relative z-10 border-cyber-blue/30">
+                        <span
+                            class="text-xs font-bold bg-cyber-blue/20 text-cyber-blue px-2 py-1 rounded mb-2 inline-block">2023</span>
+                        <h3 class="text-xl font-bold font-orbitron text-white">Competition Participant</h3>
+                        <p class="text-gray-400 text-sm font-poppins">
+                            Entered to tech scene by participating in school coding challenges and hackathons.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-8">
+
+                <div class="eco-card p-6 rounded-xl" data-aos="fade-right">
+                    <h3 class="text-xl font-bold mb-4 font-orbitron text-cyber-green">Proficiency Level</h3>
+                    <div class="chart-container relative h-64">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+
+                <div class="eco-card p-6 rounded-xl flex flex-col justify-center" data-aos="fade-left">
+                    <h3 class="text-xl font-bold mb-4 font-orbitron text-cyber-blue">Code Philosophy</h3>
+                    <ul class="space-y-4 text-gray-300 font-rajdhani text-lg">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-cyber-green mt-1 mr-3"></i>
+                            <span><strong>Clean Code:</strong> Writing readable, maintainable, and efficient
+                                code.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-cyber-green mt-1 mr-3"></i>
+                            <span><strong>Responsive Design:</strong> Ensuring websites look great on any device.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-cyber-green mt-1 mr-3"></i>
+                            <span><strong>Problem Solving:</strong> Debugging complex issues with logical
+                                thinking.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-cyber-green mt-1 mr-3"></i>
+                            <span><strong>Continuous Learning:</strong> Adapting to new frameworks like Flutter &
+                                Tailwind.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="projects" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 font-orbitron">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-green to-cyber-blue">
+                        Featured Projects
+                    </span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto font-rajdhani">
+                    Showcasing my latest work in software engineering.
+                </p>
+            </div>
+
+            <div class="swiper projectSwiper" data-aos="fade-up">
+                <div class="swiper-wrapper">
+
+                    <div class="swiper-slide">
+                        <div
+                            class="project-card eco-card rounded-xl overflow-hidden h-[500px] w-full max-w-md mx-auto flex flex-col">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Code Project"
+                                    class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                                <div
+                                    class="absolute top-4 right-4 bg-black/70 px-3 py-1 rounded text-xs text-cyber-green border border-cyber-green">
+                                    Web Dev</div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-2xl font-bold mb-2 font-orbitron">EcoTech Dashboard</h3>
+                                    <p class="text-gray-400 mb-4 font-rajdhani text-sm">
+                                        A responsive dashboard interface for tracking environmental metrics using
+                                        Chart.js and Tailwind CSS.
+                                    </p>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span
+                                            class="px-2 py-1 bg-cyber-green/10 text-cyber-green text-xs rounded border border-cyber-green/30">HTML</span>
+                                        <span
+                                            class="px-2 py-1 bg-cyber-green/10 text-cyber-green text-xs rounded border border-cyber-green/30">CSS</span>
+                                        <span
+                                            class="px-2 py-1 bg-cyber-green/10 text-cyber-green text-xs rounded border border-cyber-green/30">JS</span>
+                                    </div>
+                                </div>
+                                <a href="#"
+                                    class="text-cyber-blue font-semibold hover:text-white transition-colors">View
+                                    Details <i class="fas fa-arrow-right ml-2"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="swiper-slide">
+                        <div
+                            class="project-card eco-card rounded-xl overflow-hidden h-[500px] w-full max-w-md mx-auto flex flex-col">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Security Project"
+                                    class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                                <div
+                                    class="absolute top-4 right-4 bg-black/70 px-3 py-1 rounded text-xs text-cyber-blue border border-cyber-blue">
+                                    Cyber</div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-2xl font-bold mb-2 font-orbitron">Secure Login System</h3>
+                                    <p class="text-gray-400 mb-4 font-rajdhani text-sm">
+                                        Implementation of secure authentication protocols with encrypted data storage
+                                        and user sessions.
+                                    </p>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span
+                                            class="px-2 py-1 bg-cyber-blue/10 text-cyber-blue text-xs rounded border border-cyber-blue/30">Python</span>
+                                        <span
+                                            class="px-2 py-1 bg-cyber-blue/10 text-cyber-blue text-xs rounded border border-cyber-blue/30">Security</span>
+                                    </div>
+                                </div>
+                                <a href="#"
+                                    class="text-cyber-blue font-semibold hover:text-white transition-colors">View
+                                    Details <i class="fas fa-arrow-right ml-2"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="swiper-slide">
+                        <div
+                            class="project-card eco-card rounded-xl overflow-hidden h-[500px] w-full max-w-md mx-auto flex flex-col">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Mobile App"
+                                    class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                                <div
+                                    class="absolute top-4 right-4 bg-black/70 px-3 py-1 rounded text-xs text-purple-400 border border-purple-400">
+                                    Mobile</div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-2xl font-bold mb-2 font-orbitron">EcoLife App</h3>
+                                    <p class="text-gray-400 mb-4 font-rajdhani text-sm">
+                                        A cross-platform mobile application built with Flutter to track daily
+                                        eco-friendly habits.
+                                    </p>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span
+                                            class="px-2 py-1 bg-purple-500/10 text-purple-400 text-xs rounded border border-purple-500/30">Flutter</span>
+                                        <span
+                                            class="px-2 py-1 bg-purple-500/10 text-purple-400 text-xs rounded border border-purple-500/30">Dart</span>
+                                    </div>
+                                </div>
+                                <a href="#"
+                                    class="text-cyber-blue font-semibold hover:text-white transition-colors">View
+                                    Details <i class="fas fa-arrow-right ml-2"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="py-16 bg-gradient-to-r from-cyber-green/10 to-cyber-blue/10 border-y border-gray-800">
+        <div class="container mx-auto px-6 text-center" data-aos="zoom-in">
+            <h2 class="text-3xl font-bold mb-4 font-orbitron">Want to see my full credentials?</h2>
+            <p class="text-gray-400 mb-8 max-w-2xl mx-auto">I have compiled all my experience, skills, and projects into
+                a comprehensive CV.</p>
+            <a href="#"
+                class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-cyber-green to-cyber-blue text-white font-bold rounded-full hover:scale-105 transition-transform font-orbitron shadow-lg shadow-cyber-green/20">
+                <i class="fas fa-download mr-3"></i> Download Resume
+            </a>
+        </div>
+    </section>
+
+
+    <section class="py-20 bg-gradient-to-b from-black/50 to-transparent">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl text-center font-bold mb-16 font-orbitron text-white">Testimonials</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="eco-card p-6 rounded-xl text-center" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden border-2 border-cyber-green">
+                        <img src="https://ui-avatars.com/api/?name=Mentor&background=random" alt="Mentor"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-lg font-orbitron">Mentor</h3>
+                    <p class="text-xs text-gray-400 mb-3 uppercase tracking-wider">Software Eng</p>
+                    <p class="text-gray-400 text-sm italic">"Umar shows exceptional dedication to coding principles and
+                        constantly improves his skills."</p>
+                </div>
+                <div class="eco-card p-6 rounded-xl text-center" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden border-2 border-cyber-blue">
+                        <img src="https://ui-avatars.com/api/?name=Classmate&background=random" alt="Classmate"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-lg font-orbitron">Classmate</h3>
+                    <p class="text-xs text-gray-400 mb-3 uppercase tracking-wider">Student</p>
+                    <p class="text-gray-400 text-sm italic">"A reliable team player who is always willing to help others
+                        solve complex problems."</p>
+                </div>
+                <div class="eco-card p-6 rounded-xl text-center" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden border-2 border-purple-500">
+                        <img src="https://ui-avatars.com/api/?name=President&background=random" alt="President"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-lg font-orbitron">President</h3>
+                    <p class="text-xs text-gray-400 mb-3 uppercase tracking-wider">IDN Boarding</p>
+                    <p class="text-gray-400 text-sm italic">"Umar represents to innovative spirit of our school with his
+                        outstanding projects."</p>
+                </div>
+                <div class="eco-card p-6 rounded-xl text-center" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden border-2 border-cyber-green">
+                        <img src="https://ui-avatars.com/api/?name=Client&background=random" alt="Client"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-lg font-orbitron">Project Lead</h3>
+                    <p class="text-xs text-gray-400 mb-3 uppercase tracking-wider">Tech Corp</p>
+                    <p class="text-gray-400 text-sm italic">"Delivered high-quality code ahead of schedule. A true
+                        professional."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 font-orbitron">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-green to-cyber-blue">
+                        Get In Touch
+                    </span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto font-poppins">
+                    Have a project in mind or just want to say hi? I'd love to hear from you.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+
+                <div data-aos="fade-right">
+                    <form id="contactForm" class="eco-card p-8 rounded-xl border border-gray-700">
+                        <div class="mb-6">
+                            <label class="block text-gray-400 mb-2 font-rajdhani">Name</label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full bg-gray-900/50 border border-gray-600 rounded-lg p-3 text-white focus:border-cyber-green focus:ring-1 focus:ring-cyber-green outline-none transition-all"
+                                placeholder="Your Name">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-400 mb-2 font-rajdhani">Email</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full bg-gray-900/50 border border-gray-600 rounded-lg p-3 text-white focus:border-cyber-green focus:ring-1 focus:ring-cyber-green outline-none transition-all"
+                                placeholder="your@email.com">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-400 mb-2 font-rajdhani">Message</label>
+                            <textarea id="message" name="message" required rows="4"
+                                class="w-full bg-gray-900/50 border border-gray-600 rounded-lg p-3 text-white focus:border-cyber-green focus:ring-1 focus:ring-cyber-green outline-none transition-all"
+                                placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-gradient-to-r from-cyber-green to-cyber-blue text-white font-bold py-3 rounded-lg hover:opacity-90 transition-opacity font-orbitron tracking-wider">
+                            SEND MESSAGE
+                        </button>
+                    </form>
+                </div>
+
+
+                <div data-aos="fade-left" class="space-y-6">
+                    <div class="eco-card p-6 rounded-xl flex items-center space-x-4 border border-gray-700">
+                        <div
+                            class="w-12 h-12 bg-cyber-green bg-opacity-20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-envelope text-cyber-green"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Email</h4>
+                            <a href="mailto:umarputrasudirman564@gmail.com"
+                                class="text-gray-400 hover:text-white transition-colors">umarputrasudirman564@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="eco-card p-6 rounded-xl flex items-center space-x-4 border border-gray-700">
+                        <div
+                            class="w-12 h-12 bg-cyber-blue bg-opacity-20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-phone text-cyber-blue"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Phone</h4>
+                            <a href="tel:+6281779930987" class="text-gray-400 hover:text-white transition-colors">+62
+                                817-7993-0987</a>
+                        </div>
+                    </div>
+
+                    <div class="eco-card p-6 rounded-xl flex items-center space-x-4 border border-gray-700">
+                        <div
+                            class="w-12 h-12 bg-purple-500 bg-opacity-20 rounded-full flex items-center justify-center">
+                            <i class="fab fa-instagram text-purple-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Instagram</h4>
+                            <a href="https://www.instagram.com/umangsus_" target="_blank"
+                                class="text-gray-400 hover:text-white transition-colors">@umangsus_</a>
+                        </div>
+                    </div>
+
+                    <div class="eco-card p-2 rounded-xl overflow-hidden border border-gray-700 h-64 relative group">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.16174646437!2d106.78782417467065!3d-6.373108993617119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69eec8e93c7797%3A0x43ea35d25c746e7c!2sDepok%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1754895065721!5m2!1sen!2sid"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                            class="opacity-70 group-hover:opacity-100 transition-opacity"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="bg-black py-8 border-t border-gray-800 text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="text-2xl font-bold font-orbitron text-white mb-2">
+                <span class="text-cyber-green">UMAR</span> PUTRA SUDIRMAN
+            </h2>
+            <p class="text-gray-500 text-sm mb-4">Software Engineering Student & Tech Enthusiast</p>
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="#" class="text-gray-400 hover:text-cyber-green"><i class="fab fa-github"></i></a>
+                <a href="#" class="text-gray-400 hover:text-cyber-blue"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="text-gray-400 hover:text-pink-500"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="text-gray-600 text-xs">© 2025 Umar Putra Sudirman. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        const skillsData = [
+            { name: "HTML5", icon: "fa-brands fa-html5", color: "text-orange-500" },
+            { name: "CSS3", icon: "fa-brands fa-css3-alt", color: "text-blue-500" },
+            { name: "JavaScript", icon: "fa-brands fa-js", color: "text-yellow-400" },
+            { name: "Flutter", icon: "fa-brands fa-android", color: "text-cyan-400" },
+            { name: "Python", icon: "fa-brands fa-python", color: "text-blue-400" },
+            { name: "Tailwind", icon: "fa-solid fa-wind", color: "text-teal-400" },
+            { name: "Figma", icon: "fa-brands fa-figma", color: "text-purple-500" },
+            { name: "Canva", icon: "fa-solid fa-paintbrush", color: "text-pink-400" },
+        ];
+
+        const skillsGrid = document.getElementById('skillsGrid');
+        skillsGrid.innerHTML = skillsData.map((skill, index) => `
+            <div class="skill-hex" data-aos="zoom-in" data-aos-delay="${index * 100}">
+                <div class="skill-hex-inner">
+                    <i class="${skill.icon} text-4xl mb-2 ${skill.color}"></i>
+                    <div class="text-sm font-bold text-center font-rajdhani tracking-wide">${skill.name}</div>
+                </div>
+            </div>
+        `).join('');
+
+        const docsSwiper = new Swiper('.docsSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            navigation: {
+                nextEl: '.gallery-next',
+                prevEl: '.gallery-prev',
+            },
+            breakpoints: {
+                640: { slidesPerView: 2 },
+                768: { slidesPerView: 3 },
+                1024: { slidesPerView: 4 },
+            },
+        });
+
+        const photoSwiper = new Swiper('.photoSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            effect: 'cover',
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            navigation: {
+                nextEl: '.gallery-next',
+                prevEl: '.gallery-prev',
+            },
+            breakpoints: {
+                640: { slidesPerView: 1 },
+                768: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 },
+            },
+        });
+
+        const swiper = new Swiper('.projectSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                640: { slidesPerView: 1 },
+                768: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 },
+            },
+        });
+
+        const ctx = document.getElementById('radarChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['HTML/CSS', 'JavaScript', 'Python', 'Flutter', 'Figma/Canva', 'Logic'],
+                datasets: [{
+                    label: 'Skill Level',
+                    data: [90, 75, 80, 70, 85, 95],
+                    backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                    borderColor: '#10b981',
+                    pointBackgroundColor: '#0066FF',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255,255,255,0.1)' },
+                        grid: { color: 'rgba(255,255,255,0.1)' },
+                        pointLabels: {
+                            color: '#94a3b8',
+                            font: { family: 'Rajdhani', size: 12 }
+                        },
+                        ticks: { display: false, backdropColor: 'transparent' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'floating-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = 15 + Math.random() * 10 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        const textSets = document.querySelectorAll('.text-set');
+        let currentIndex = 0;
+        let isAnimating = false;
+
+        function rotateText() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            const currentSet = textSets[currentIndex];
+            const nextIndex = (currentIndex + 1) % textSets.length;
+            const nextSet = textSets[nextIndex];
+
+            currentSet.style.opacity = '0';
+
+            setTimeout(() => {
+                currentSet.style.display = 'none';
+                nextSet.style.display = 'block';
+                void nextSet.offsetWidth;
+                nextSet.style.opacity = '1';
+
+                currentIndex = nextIndex;
+                isAnimating = false;
+            }, 500);
+        }
+
+        setInterval(rotateText, 4000);
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.textContent;
+            btn.textContent = 'SENDING...';
+
+            setTimeout(() => {
+                alert('Thank you, Umar! Message sent successfully.');
+                e.target.reset();
+                btn.textContent = originalText;
+            }, 1500);
+        });
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+                document.body.classList.remove('preload');
+            }, 1000);
+        });
+    </script>
+</body>
+
+</html> -->
